@@ -126,7 +126,7 @@ def build_edition(slug: str, mode: str) -> dict:
         shared, assets, archive_href, robots = "/_shared/", f"/{slug}/assets/", "/", "index, follow, max-image-preview:large"
     else:
         out_dir = DIST / "preview"
-        shared, assets, archive_href, robots = "_shared/", "assets/", SITE_URL + "/", "noindex, nofollow"
+        shared, assets, archive_href, robots = "shared/", "assets/", SITE_URL + "/", "noindex, nofollow"
     out_assets = out_dir / "assets"
     md = Media(ed_dir, out_assets, assets)
 
@@ -315,7 +315,7 @@ if __name__ == "__main__":
     latest = max(infos, key=lambda x: x["date"])["slug"]
     if (DIST / "preview").exists():
         shutil.rmtree(DIST / "preview")
-    copy_shared(DIST / "preview" / "_shared")
+    copy_shared(DIST / "preview" / "shared")
     build_edition(latest, "preview")
     write_site_files(infos)
     print(f"built {', '.join(i['slug'] for i in infos)} · css/js v{VERSION} · preview={latest}")
