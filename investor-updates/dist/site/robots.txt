@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /*/newsletter.html
+Sitemap: https://www.updates.sivaninvestgroup.com/sitemap.xml

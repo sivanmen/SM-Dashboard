@@ -1,0 +1,23 @@
+{{{HEADLINE}}}
+{{{SUBHEAD}}}
+
+Project Journal Nº {{{EDITION_NUMBER}}} · עדכון משקיעים חודשי · נכון ל־{{{DATE_AS_OF}}}
+
+{{{LEAD}}}
+
+{{{KPI_1_VALUE}}} {{{KPI_1_LABEL}}} | {{{KPI_2_VALUE}}} {{{KPI_2_LABEL}}} | {{{KPI_3_VALUE}}} {{{KPI_3_LABEL}}}
+
+{{{CLOSING}}}
+
+{{{CTA_LABEL}}}:
+{{{CTA_URL}}}
+
+{{{SIGNOFF}}}
+
+{{{DISCLAIMER}}}
+
+---
+אתר הפרויקט: https://kingsolomoncrete.com
+Sivan Invest Group: https://sivaninvestgroup.com
+SIVANINVEST KING SOLOMON I.K.E · חאניה, כרתים
+הסרה מרשימת התפוצה: {{{RESEND_UNSUBSCRIBE_URL}}}
