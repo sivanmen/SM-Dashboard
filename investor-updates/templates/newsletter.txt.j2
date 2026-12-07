@@ -14,11 +14,13 @@ Project Journal Nº {{ v.EDITION_NUMBER }} · עדכון משקיעים חודש
 
 {{ v.SIGNOFF }}
 
-{{ v.DISCLAIMER }}
 
 ---
 אתר הפרויקט: https://www.kingsolomoncrete.com
 ארכיון עדכונים: {{ v.ARCHIVE_URL }}
 {% for b in group.brands %}{{ b.name }} ({{ b.role }}): {{ b.href }}
 {% endfor %}
-{% for o in group.offices %}{{ o.title }}: {{ o.lines|join(' · ') }} · {% for ph in o.phones %}{{ ph.label }}{% if not loop.last %} / {% endif %}{% endfor %}{{ '\n' }}{% endfor %}{{ '\n' }}הסרה מרשימת התפוצה: {{ v.UNSUBSCRIBE_URL }}
+{% for o in group.offices %}{{ o.title }}: {{ o.lines|join(' · ') }} · {% for ph in o.phones %}{{ ph.label }}{% if not loop.last %} / {% endif %}{% endfor %}{{ '\n' }}{% endfor %}{{ '\n' }}{{ v.DISCLAIMER }}
+{{ group.legal }}
+
+הסרה מרשימת התפוצה: {{ v.UNSUBSCRIBE_URL }}

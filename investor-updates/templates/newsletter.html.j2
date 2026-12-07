@@ -96,8 +96,7 @@
 
   <!-- sign-off -->
   <tr><td class="px" style="padding:26px 36px 30px;text-align:right" dir="rtl">
-    <p class="f" style="margin:0 0 16px;font-family:'Heebo',Arial,sans-serif;font-size:15px;line-height:24px;color:#181817">{{ v.SIGNOFF }}</p>
-    <p class="f" style="margin:0;font-family:'Heebo',Arial,sans-serif;font-size:12px;line-height:18px;color:#6b655b">{{ v.DISCLAIMER }}</p>
+    <p class="f" style="margin:0;font-family:'Heebo',Arial,sans-serif;font-size:15px;line-height:24px;color:#181817">{{ v.SIGNOFF }}</p>
   </td></tr>
 
   <!-- footer -->
@@ -129,7 +128,9 @@
         </p>
       </td>{% endfor %}
     </tr></table>
-    <p class="f" style="margin:20px 0 10px;font-family:'Heebo',Arial,sans-serif;font-size:12px;line-height:18px;color:#8f897d">קיבלת הודעה זו כרוכש/ת או משקיע/ה בפרויקט <span dir="ltr">King Solomon</span>.</p>
+    <p class="f" style="margin:22px 0 0;padding-top:18px;border-top:1px solid #34322e;font-family:'Heebo',Arial,sans-serif;font-size:12px;line-height:18px;color:#bdb6a8">{{ v.DISCLAIMER }}</p>
+    <p class="f" style="margin:8px 0 0;font-family:'Heebo',Arial,sans-serif;font-size:11px;line-height:17px;color:#8f897d">{{ group.legal }}</p>
+    <p class="f" style="margin:14px 0 10px;font-family:'Heebo',Arial,sans-serif;font-size:12px;line-height:18px;color:#8f897d">קיבלת הודעה זו כרוכש/ת או משקיע/ה בפרויקט <span dir="ltr">King Solomon</span>.</p>
     <p class="f" style="margin:0;font-family:'Heebo',Arial,sans-serif;font-size:12px;line-height:18px"><a href="{{ v.UNSUBSCRIBE_URL }}" style="color:#bdb6a8;text-decoration:underline">הסרה מרשימת התפוצה</a></p>
   </td></tr>
 </table>

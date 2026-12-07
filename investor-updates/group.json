@@ -1,27 +1,71 @@
 {
   "_note": "Group brands + company details shown in every page footer and newsletter footer. Source: Sivan (7.12.2026). Edit here once; all editions pick it up on the next build.",
   "brands": [
-    { "name": "Sivan Invest Group", "role": "קבוצת ההשקעות", "href": "https://www.sivaninvestgroup.com", "logo": "sig", "w": 960, "h": 160 },
-    { "name": "Modera Group", "role": "החברה הקבלנית ביוון", "href": "https://modera-group.com", "logo": "modera", "w": 591, "h": 120 },
-    { "name": "Sivan Management", "role": "ניהול נכסים", "href": "https://sivanmanagment.com/", "logo": "smpm", "w": 571, "h": 240 },
-    { "name": "Harmony Trust Fund", "role": "קרן", "href": "https://harmony-bonds.com/", "logo": "harmony", "w": 561, "h": 120 }
+    {
+      "name": "Sivan Invest Group",
+      "role": "קבוצת ההשקעות",
+      "href": "https://www.sivaninvestgroup.com",
+      "logo": "sig",
+      "w": 960,
+      "h": 160
+    },
+    {
+      "name": "Modera Group",
+      "role": "החברה הקבלנית ביוון",
+      "href": "https://modera-group.com",
+      "logo": "modera",
+      "w": 591,
+      "h": 120
+    },
+    {
+      "name": "Sivan Management",
+      "role": "ניהול נכסים",
+      "href": "https://sivanmanagment.com/",
+      "logo": "smpm",
+      "w": 571,
+      "h": 240
+    },
+    {
+      "name": "Harmony Trust Fund",
+      "role": "קרן",
+      "href": "https://harmony-bonds.com/",
+      "logo": "harmony",
+      "w": 561,
+      "h": 120
+    }
   ],
   "offices": [
     {
       "title": "ישראל",
-      "lines": ["גולדה מאיר 5, קומה 3, נס ציונה, ישראל"],
+      "lines": [
+        "גולדה מאיר 5, קומה 3, נס ציונה, ישראל"
+      ],
       "phones": [
-        { "label": "055-921-0057", "tel": "+972559210057" },
-        { "label": "052-451-8134", "tel": "+972524518134" }
+        {
+          "label": "055-921-0057",
+          "tel": "+972559210057"
+        },
+        {
+          "label": "052-451-8134",
+          "tel": "+972524518134"
+        }
       ]
     },
     {
       "title": "חאניה, כרתים",
-      "lines": ["SIVANINVEST KING SOLOMON I.K.E", "2, Pl. Eleftherias, 73132 Chania, Greece", "GEMI: 178525658000 · AFM/VAT: EL802555027"],
+      "lines": [
+        "SIVANINVEST KING SOLOMON I.K.E",
+        "2, Pl. Eleftherias, 73132 Chania, Greece",
+        "GEMI: 178525658000 · AFM/VAT: EL802555027"
+      ],
       "ltr": true,
       "phones": [
-        { "label": "+30 698 392 4820", "tel": "+306983924820" }
+        {
+          "label": "+30 698 392 4820",
+          "tel": "+306983924820"
+        }
       ]
     }
-  ]
+  ],
+  "legal": "אין באמור הצעה לציבור, הצעה או הזמנה לרכישת ניירות ערך, שיווק השקעות או ייעוץ השקעות, כמשמעם בחוק ניירות ערך, התשכ״ח–1968, ובחוק הסדרת העיסוק בייעוץ השקעות, בשיווק השקעות ובניהול תיקי השקעות, התשנ״ה–1995 ובתקנות מכוחם. העדכון נשלח לרוכשים ולמשקיעים קיימים בפרויקט בלבד, למטרות מידע בלבד, ואינו מהווה תחליף לייעוץ אישי משפטי, מיסויי או פיננסי. ההדמיות להמחשה בלבד; אין באמור הבטחה לעליית ערך או לתשואה."
 }
