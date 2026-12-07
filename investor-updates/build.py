@@ -34,7 +34,7 @@ DIST = ROOT / "dist"
 SITE_URL = "https://www.updates.sivaninvestgroup.com"
 HE_MONTHS = ["ינו׳", "פבר׳", "מרץ", "אפר׳", "מאי", "יוני", "יולי", "אוג׳", "ספט׳", "אוק׳", "נוב׳", "דצמ׳"]
 
-env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html", "j2"]),
+env = Environment(loader=FileSystemLoader(ROOT / "templates"), autoescape=select_autoescape(["html", "html.j2"]),
                   trim_blocks=True, lstrip_blocks=True)
 
 _NUMRUN = re.compile(r"\d(?:[\d.,:/]*\d)?(?:\s?[–-]\s?\d(?:[\d.,:/]*\d)?)+|\d{1,2}\.\d{1,2}(?:\.\d{4})?")
