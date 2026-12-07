@@ -17,7 +17,7 @@ Project Journal Nº {{{EDITION_NUMBER}}} · עדכון משקיעים חודשי
 {{{DISCLAIMER}}}
 
 ---
-אתר הפרויקט: https://kingsolomoncrete.com
-Sivan Invest Group: https://sivaninvestgroup.com
+אתר הפרויקט: https://www.kingsolomoncrete.com
+Sivan Invest Group: https://www.sivaninvestgroup.com
 SIVANINVEST KING SOLOMON I.K.E · חאניה, כרתים
 הסרה מרשימת התפוצה: {{{RESEND_UNSUBSCRIBE_URL}}}

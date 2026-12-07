@@ -177,7 +177,7 @@
     "title": "לגלות את King Solomon",
     "text": "מתחם וילות יוקרה על הצוק בקליבס, מול הים. בואו להכיר את הפרויקט ואת אפשרויות הרכישה.",
     "buttons": [
-      { "label": "לאתר הפרויקט", "href": "https://kingsolomoncrete.com", "style": "primary" },
+      { "label": "לאתר הפרויקט", "href": "https://www.kingsolomoncrete.com", "style": "primary" },
       { "label": "שיחה ב־WhatsApp", "href": "https://wa.me/972559210057", "style": "ghost" },
       { "label": "השארת פרטים", "href": "https://sivaninvestgroup.com/kingsolomonlead/#lead", "style": "ghost" }
     ]
@@ -202,7 +202,7 @@
     ],
     "photos": ["site-18", "site-03", "site-30"],
     "closing": "ההשקעה שלנו בפתרונות ההנדסיים מתחילה הרבה לפני שהווילות מקבלות צורה. אנו בונים מתוך ראייה ארוכת טווח, תוך הקפדה על איכות, פיקוח ושקיפות לאורך הדרך.",
-    "ctaLabel": "לצפייה בעדכון המלא ובגלריה",
+    "ctaLabel": "לעדכון הפרויקט המלא",
     "utm": "utm_source=newsletter&utm_medium=email&utm_campaign=ks-122026",
     "signoff": "בברכה,\nסיון וצוות King Solomon | MEDORA",
     "disclaimer": "תאריכי היעד הם תחזית עדכנית ואינם התחייבות למועד מסירה."

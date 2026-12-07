@@ -207,7 +207,10 @@ def build_edition(slug: str, mode: str) -> dict:
         build_email(e, slug, out_dir)
     return {"slug": slug, "edition": e["edition"], "title": e["hero"]["title"], "monthEn": e["monthLabelEn"],
             "asof": e["dateAsOfLabel"], "href": f"/{slug}", "thumb": f"/{slug}/assets/img/hero-800.webp",
-            "alt": e["hero"]["imageAlt"], "og": og_image, "date": e["dateAsOf"], "status": e.get("status")}
+            "alt": e["hero"]["imageAlt"], "og": og_image, "date": e["dateAsOf"], "status": e.get("status"),
+            "thumb1600": f"/{slug}/assets/img/hero-1600.webp", "thumbJpg": f"/{slug}/assets/img/hero-2000.jpg",
+            "subtitle": e["hero"]["subtitle"], "monthHe": e["monthLabel"], "kpis": e["kpis"],
+            "dek": e["email"]["lead"], "media": e.get("modules", {}).get("media")}
 
 
 # ---------------------------------------------------------------- email
@@ -277,6 +280,23 @@ def copy_shared(dest: Path):
         shutil.copy2(STATIC / f, dest / f)
     for f in (STATIC / "brand").iterdir():
         shutil.copy2(f, dest / "brand" / f.name)
+    (dest / "archive").mkdir(parents=True, exist_ok=True)
+    for f in (STATIC / "archive").iterdir():
+        shutil.copy2(f, dest / "archive" / f.name)
+
+
+def archive_modules(slug: str) -> dict:
+    e = json.loads((EDITIONS / slug / "edition.json").read_text("utf8"))
+    m = e.get("modules", {})
+    return {"media": m.get("media"), "why": m.get("why"), "cta": e["cta"], "footer": e["footer"]}
+
+
+def archive_jsonld(live: list[dict]) -> Markup:
+    data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": "יומן הפרויקט · King Solomon",
+            "url": SITE_URL + "/", "inLanguage": "he",
+            "hasPart": [{"@type": "Article", "headline": x["title"], "url": f"{SITE_URL}/{x['slug']}",
+                         "datePublished": x["date"], "image": x["og"]} for x in live]}
+    return Markup(json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
 
 
 def write_site_files(editions: list[dict]):
@@ -284,7 +304,7 @@ def write_site_files(editions: list[dict]):
     live = sorted([x for x in editions], key=lambda x: x["date"], reverse=True)
     (site / "index.html").write_text(env.get_template("index.html.j2").render(
         editions=live, site=SITE_URL, shared="/_shared/", version=VERSION, latest_og=live[0]["og"],
-        robots="index, follow"), "utf8")
+        robots="index, follow", jsonld=archive_jsonld(live), **archive_modules(live[0]["slug"])), "utf8")
     urls = [f"  <url><loc>{SITE_URL}/</loc><lastmod>{live[0]['date']}</lastmod></url>"]
     urls += [f"  <url><loc>{SITE_URL}/{x['slug']}</loc><lastmod>{x['date']}</lastmod></url>" for x in live]
     (site / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'

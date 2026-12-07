@@ -206,4 +206,37 @@
     const box = document.createElement('div'); box.className = 'yt'; box.appendChild(f); // same frame size
     b.replaceWith(box);
   }));
+
+  /* ---------- archive: hero film + grid/strip view + paging ---------- */
+  const hv = $('[data-hero-video]'), ht = $('[data-hero-toggle]');
+  if (hv) {
+    const setP = paused => { if (!ht) return; ht.setAttribute('aria-pressed', paused); ht.setAttribute('aria-label', paused ? 'הפעלת סרט הרקע' : 'השהיית סרט הרקע'); };
+    if (reduce) { hv.removeAttribute('autoplay'); hv.pause(); if (ht) ht.hidden = true; }
+    else if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => {
+      if (ht && ht.getAttribute('aria-pressed') === 'true') return;
+      e.isIntersecting ? hv.play().catch(() => {}) : hv.pause();
+    }).observe(hv);
+    ht && ht.addEventListener('click', () => { if (hv.paused) { hv.play().catch(() => {}); setP(false); } else { hv.pause(); setP(true); } });
+  }
+  const arch = $('[data-archive]');
+  if (arch) {
+    const list = $('[data-view-target]', arch), btns = $$('[data-view]', arch), more = $('[data-more]', arch);
+    const per = +arch.dataset.page || 12;
+    const setView = v => {
+      list.classList.toggle('is-list', v === 'list');
+      btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+      try { localStorage.setItem('ks-view', v); } catch (_) {}
+    };
+    let saved = 'grid'; try { saved = localStorage.getItem('ks-view') || 'grid'; } catch (_) {}
+    setView(saved === 'list' ? 'list' : 'grid');
+    btns.forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+    const items = $$('.ed[data-i]', list);
+    let shown = per;
+    const page = () => {
+      items.forEach((li, i) => { li.hidden = i >= shown; });
+      if (more) { more.hidden = shown >= items.length; more.querySelector('span').textContent = `עדכונים נוספים (${Math.max(0, items.length - shown)})`; }
+    };
+    page();
+    more && more.addEventListener('click', () => { shown += per; page(); });
+  }
 })();
