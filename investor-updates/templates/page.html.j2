@@ -294,19 +294,7 @@
   </section>
 </main>
 
-<footer class="foot">
-  <picture><source srcset="{{ shared }}brand/sig-dark.webp" type="image/webp"><img src="{{ shared }}brand/sig-dark.png" alt="Sivan Invest Group" width="156" height="26" loading="lazy"></picture>
-  <div>
-    <p>{{ e.footer.disclaimer }}</p>
-    <p>{{ e.footer.entity }} · <bdi dir="ltr">Project Journal Nº {{ '%02d' % e.edition }}</bdi> · {{ e.monthLabel }}</p>
-  </div>
-  <nav aria-label="קישורי תחתית">
-    <a href="{{ archive_href }}">ארכיון עדכונים</a>
-    <a href="https://www.kingsolomoncrete.com" rel="noopener" target="_blank">www.kingsolomoncrete.com</a>
-    <a href="https://www.sivaninvestgroup.com" rel="noopener" target="_blank">www.sivaninvestgroup.com</a>
-    <a href="{{ e.footer.privacy }}" rel="noopener" target="_blank">מדיניות פרטיות</a>
-  </nav>
-</footer>
+{% with disclaimer=e.footer.disclaimer, privacy=e.footer.privacy, legal_line='Project Journal Nº ' ~ ('%02d' % e.edition) ~ ' · ' ~ e.monthLabel %}{% include "_footer.html.j2" %}{% endwith %}
 
 <dialog class="lb" id="lightbox" aria-label="תצוגת תמונה מוגדלת">
   <div class="lb__bar">

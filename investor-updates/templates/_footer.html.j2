@@ -1,0 +1,29 @@
+<footer class="foot">
+  <div class="foot__brands" role="list" aria-label="חברות הקבוצה">
+    {% for b in group.brands %}
+    <a class="foot__brand" role="listitem" href="{{ b.href }}" rel="noopener" target="_blank" aria-label="{{ b.name }} · {{ b.role }}">
+      <picture><source srcset="{{ shared }}brand/{{ b.logo }}-dark.webp" type="image/webp"><img src="{{ shared }}brand/{{ b.logo }}-dark.png" alt="{{ b.name }}" width="{{ b.w }}" height="{{ b.h }}" loading="lazy" class="lg-{{ b.logo }}"></picture>
+      <small>{{ b.role }}</small>
+    </a>
+    {% endfor %}
+  </div>
+  <div class="foot__offices">
+    {% for o in group.offices %}
+    <address>
+      <b>{{ o.title }}</b>
+      {% for l in o.lines %}<span{% if o.ltr %} dir="ltr"{% endif %}>{{ l }}</span>{% endfor %}
+      <span>{% for ph in o.phones %}<a href="tel:{{ ph.tel }}" dir="ltr">{{ ph.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</span>
+    </address>
+    {% endfor %}
+  </div>
+  <div class="foot__legal">
+    <p>{{ disclaimer }}</p>
+    <p><bdi dir="ltr">{{ legal_line }}</bdi></p>
+  </div>
+  <nav aria-label="קישורי תחתית">
+    {% if archive_href %}<a href="{{ archive_href }}">ארכיון עדכונים</a>{% endif %}
+    <a href="https://www.kingsolomoncrete.com" rel="noopener" target="_blank">אתר הפרויקט</a>
+    {% for b in group.brands %}<a href="{{ b.href }}" rel="noopener" target="_blank">{{ b.name }}</a>{% endfor %}
+    <a href="{{ privacy }}" rel="noopener" target="_blank">מדיניות פרטיות</a>
+  </nav>
+</footer>

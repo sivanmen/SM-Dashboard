@@ -201,18 +201,7 @@
   </section>
 </main>
 
-<footer class="foot">
-  <picture><source srcset="{{ shared }}brand/sig-dark.webp" type="image/webp"><img src="{{ shared }}brand/sig-dark.png" alt="Sivan Invest Group" width="156" height="26" loading="lazy"></picture>
-  <div>
-    <p>{{ footer.disclaimer }}</p>
-    <p>{{ footer.entity }} · <bdi dir="ltr">King Solomon · Project Journal</bdi></p>
-  </div>
-  <nav aria-label="קישורי תחתית">
-    <a href="https://www.kingsolomoncrete.com" rel="noopener" target="_blank">www.kingsolomoncrete.com</a>
-    <a href="https://www.sivaninvestgroup.com" rel="noopener" target="_blank">www.sivaninvestgroup.com</a>
-    <a href="{{ footer.privacy }}" rel="noopener" target="_blank">מדיניות פרטיות</a>
-  </nav>
-</footer>
+{% with disclaimer=footer.disclaimer, privacy=footer.privacy, legal_line='King Solomon · Project Journal', archive_href=None %}{% include "_footer.html.j2" %}{% endwith %}
 
 <script src="{{ shared }}journal.js?v={{ version }}" defer></script>
 </body>

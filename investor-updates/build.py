@@ -47,6 +47,7 @@ def bidi(text) -> Markup:
 
 
 env.filters["bidi"] = bidi
+env.globals["group"] = json.loads((ROOT / "group.json").read_text("utf8"))
 
 
 def dlabel(iso: str) -> str:
@@ -247,7 +248,7 @@ def render_email(v: dict, unsub: str) -> tuple[str, str]:
     tpl = env.get_template("newsletter.html.j2")
     # values are pre-escaped -> mark safe via a wrapper
     from markupsafe import Markup, escape
-    h = tpl.render(v={k: Markup(x) for k, x in hv.items()})
+    h = tpl.render(v={k: Markup(x) for k, x in hv.items()}, brand_base=f"{SITE_URL}/_shared/brand/")
     t = env.get_template("newsletter.txt.j2").render(v={**v, "UNSUBSCRIBE_URL": unsub})
     return h, t
 
@@ -315,7 +316,7 @@ def write_site_files(editions: list[dict]):
 
 def version() -> str:
     h = hashlib.sha1()
-    for f in ("journal.css", "journal.js"):
+    for f in ("journal.css", "journal.js", "../group.json"):
         h.update((STATIC / f).read_bytes())
     return h.hexdigest()[:8]
 
