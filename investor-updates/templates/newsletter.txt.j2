@@ -1,0 +1,26 @@
+{{ v.HEADLINE }}
+{{ v.SUBHEAD }}
+
+Project Journal Nº {{ v.EDITION_NUMBER }} · עדכון משקיעים חודשי · נכון ל־{{ v.DATE_AS_OF }}
+
+{{ v.LEAD }}
+
+{{ v.KPI_1_VALUE }} {{ v.KPI_1_LABEL }} | {{ v.KPI_2_VALUE }} {{ v.KPI_2_LABEL }} | {{ v.KPI_3_VALUE }} {{ v.KPI_3_LABEL }}
+
+{{ v.CLOSING }}
+
+{{ v.CTA_LABEL }}:
+{{ v.CTA_URL }}
+
+{{ v.SIGNOFF }}
+
+
+---
+אתר הפרויקט: https://www.kingsolomoncrete.com
+ארכיון עדכונים: {{ v.ARCHIVE_URL }}
+{% for b in group.brands %}{{ b.name }} ({{ b.role }}): {{ b.href }}
+{% endfor %}
+{% for o in group.offices %}{{ o.title }}: {{ o.lines|join(' · ') }} · {% for ph in o.phones %}{{ ph.label }}{% if not loop.last %} / {% endif %}{% endfor %}{{ '\n' }}{% endfor %}{{ '\n' }}{{ v.DISCLAIMER }}
+{{ group.legal }}
+
+הסרה מרשימת התפוצה: {{ v.UNSUBSCRIBE_URL }}

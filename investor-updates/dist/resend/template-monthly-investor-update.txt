@@ -1,0 +1,31 @@
+{{{HEADLINE}}}
+{{{SUBHEAD}}}
+
+Project Journal Nº {{{EDITION_NUMBER}}} · עדכון משקיעים חודשי · נכון ל־{{{DATE_AS_OF}}}
+
+{{{LEAD}}}
+
+{{{KPI_1_VALUE}}} {{{KPI_1_LABEL}}} | {{{KPI_2_VALUE}}} {{{KPI_2_LABEL}}} | {{{KPI_3_VALUE}}} {{{KPI_3_LABEL}}}
+
+{{{CLOSING}}}
+
+{{{CTA_LABEL}}}:
+{{{CTA_URL}}}
+
+{{{SIGNOFF}}}
+
+
+---
+אתר הפרויקט: https://www.kingsolomoncrete.com
+ארכיון עדכונים: {{{ARCHIVE_URL}}}
+Sivan Invest Group (קבוצת ההשקעות): https://www.sivaninvestgroup.com
+Modera Group (החברה הקבלנית ביוון): https://modera-group.com
+Sivan Management (ניהול נכסים): https://sivanmanagment.com/
+Harmony Trust Fund (קרן): https://harmony-bonds.com/
+ישראל: גולדה מאיר 5, קומה 3, נס ציונה, ישראל · 055-921-0057 / 052-451-8134
+חאניה, כרתים: SIVANINVEST KING SOLOMON I.K.E · 2, Pl. Eleftherias, 73132 Chania, Greece · GEMI: 178525658000 · AFM/VAT: EL802555027 · +30 698 392 4820
+
+{{{DISCLAIMER}}}
+אין באמור הצעה לציבור, הצעה או הזמנה לרכישת ניירות ערך, שיווק השקעות או ייעוץ השקעות, כמשמעם בחוק ניירות ערך, התשכ״ח–1968, ובחוק הסדרת העיסוק בייעוץ השקעות, בשיווק השקעות ובניהול תיקי השקעות, התשנ״ה–1995 ובתקנות מכוחם. העדכון נשלח לרוכשים ולמשקיעים קיימים בפרויקט בלבד, למטרות מידע בלבד, ואינו מהווה תחליף לייעוץ אישי משפטי, מיסויי או פיננסי. ההדמיות להמחשה בלבד; אין באמור הבטחה לעליית ערך או לתשואה.
+
+הסרה מרשימת התפוצה: {{{RESEND_UNSUBSCRIBE_URL}}}

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>יומן הפרויקט · King Solomon | עדכוני התקדמות חודשיים</title>
+<meta name="description" content="כל עדכוני ההתקדמות החודשיים של פרויקט King Solomon בקליבס, חאניה, כרתים: תמונות וסרטונים מהשטח, לוחות זמנים ויעדי השלב הבא.">
+<link rel="canonical" href="{{ site }}/">
+<meta name="robots" content="{{ robots }}">
+<meta name="theme-color" content="#181817">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="he_IL">
+<meta property="og:site_name" content="King Solomon · Project Journal">
+<meta property="og:title" content="יומן הפרויקט · King Solomon">
+<meta property="og:description" content="עדכוני התקדמות חודשיים מהשטח: King Solomon, קליבס · כרתים.">
+<meta property="og:url" content="{{ site }}/">
+<meta property="og:image" content="{{ latest_og }}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@200;300;400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,400;1,500&display=swap">
+<link rel="stylesheet" href="{{ shared }}journal.css?v={{ version }}">
+<link rel="preload" as="image" href="{{ shared }}archive/poster.jpg">
+<script type="application/ld+json">{{ jsonld }}</script>
+</head>
+<body class="arch-page">
+<a class="skip" href="#all">דילוג לעדכונים</a>
+
+<header class="topbar" role="banner">
+  <div class="topbar__in">
+    <a class="topbar__logo" href="https://www.kingsolomoncrete.com" aria-label="King Solomon Luxury Villas — אתר הפרויקט">
+      <picture><source srcset="{{ shared }}brand/solomon-light.webp" type="image/webp"><img src="{{ shared }}brand/solomon-light.png" alt="Solomon Luxury Villas" width="92" height="34"></picture>
+    </a>
+    <nav class="topbar__nav topbar__nav--desk" aria-label="ניווט ביומן">
+      <a class="chip" href="#latest"><span>01</span>העדכון האחרון</a>
+      <a class="chip" href="#all"><span>02</span>כל העדכונים</a>
+      {% if media %}<a class="chip" href="#media"><span>03</span>בתקשורת</a>{% endif %}
+      <a class="chip" href="#group"><span>04</span>סיון השקעות</a>
+    </nav>
+    <a class="topbar__logo topbar__logo--sig" href="https://www.sivaninvestgroup.com" aria-label="Sivan Invest Group">
+      <picture><source srcset="{{ shared }}brand/sig-light.webp" type="image/webp"><img src="{{ shared }}brand/sig-light.png" alt="Sivan Invest Group" width="132" height="22"></picture>
+    </a>
+  </div>
+  <div class="progress" aria-hidden="true"><i></i></div>
+</header>
+
+<main>
+  <!-- HERO · brand film from kingsolomoncrete.com -->
+  <section class="hero ahero" aria-labelledby="t-arch">
+    <div class="hero__card ahero__card">
+      <div class="hero__media ahero__media">
+        <video class="ahero__video" autoplay muted loop playsinline preload="metadata" poster="{{ shared }}archive/poster.jpg" aria-hidden="true" data-hero-video>
+          <source src="{{ shared }}archive/film-720.mp4" type="video/mp4" media="(max-width: 900px)">
+          <source src="{{ shared }}archive/film-1080.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="hero__top">
+        <span class="tag"><span class="dot" aria-hidden="true"></span>עודכן לאחרונה: {{ editions[0].asof }}</span>
+        <span class="tag">סרט הפרויקט · הדמיה</span>
+      </div>
+      <div class="hero__body">
+        <p class="eyebrow">King Solomon · Project Journal</p>
+        <h1 id="t-arch">יומן <b>הפרויקט</b></h1>
+        <p class="hero__sub">עדכוני התקדמות חודשיים מהשטח: תמונות, סרטונים, לוחות זמנים ויעדי השלב הבא. <bdi dir="ltr" class="nw">King Solomon</bdi>, קליבס · כרתים.</p>
+        <div class="hero__actions">
+          <a class="btn" href="{{ editions[0].href }}">לעדכון האחרון · {{ editions[0].monthHe }}
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+          <a class="btn btn--ghost" href="#all">לכל העדכונים</a>
+        </div>
+      </div>
+      <button type="button" class="ahero__pause" data-hero-toggle aria-pressed="false" aria-label="השהיית סרט הרקע">
+        <svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        <svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
+  </section>
+
+  <section class="kpis wrap" aria-label="היומן במספרים">
+    <div class="kpis__grid">
+      <div class="kpi"><strong>{{ editions|length }}</strong><span>{{ 'עדכון שפורסם' if editions|length == 1 else 'עדכונים שפורסמו' }}</span></div>
+      <div class="kpi"><strong class="is-word">{{ editions[0].asof }}</strong><span>תאריך העדכון האחרון</span></div>
+      <div class="kpi"><strong class="is-word">חודשי</strong><span>תדירות העדכונים</span></div>
+    </div>
+  </section>
+
+  <!-- 01 LATEST · featured strip -->
+  {% set f = editions[0] %}
+  <section class="section" id="latest" aria-labelledby="t-latest">
+    <div class="wrap">
+      <div class="section__head"><div>
+        <div class="num"><b>01</b><span>Latest edition</span></div>
+        <h2 class="sec-title" id="t-latest">העדכון האחרון</h2>
+      </div></div>
+      <article class="feat rv">
+        <a class="feat__media" href="{{ f.href }}" tabindex="-1" aria-hidden="true">
+          <picture><source srcset="{{ f.thumb }} 800w, {{ f.thumb1600 }} 1600w" sizes="(max-width:860px) 100vw, 58vw" type="image/webp">
+            <img src="{{ f.thumbJpg }}" alt="" width="1600" height="900" loading="lazy" decoding="async"></picture>
+          <span class="tag tag--on-img">הדמיה אדריכלית</span>
+        </a>
+        <div class="feat__body">
+          <p class="feat__meta"><bdi dir="ltr">Nº {{ '%02d' % f.edition }} · {{ f.monthEn }}</bdi><span>נכון ל־{{ f.asof }}</span></p>
+          <h3><a href="{{ f.href }}">{{ f.title }}</a></h3>
+          <p class="feat__sub">{{ f.subtitle }}</p>
+          <p class="feat__dek">{{ f.dek|bidi }}</p>
+          <ul class="feat__kpis" aria-label="מספרי מפתח">
+            {% for k in f.kpis %}<li><b>{{ k.value }}{% if k.unit %}<small>{{ k.unit }}</small>{% endif %}</b><span>{{ k.label }}</span></li>{% endfor %}
+          </ul>
+          <a class="btn" href="{{ f.href }}">לעדכון הפרויקט המלא
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- 02 ALL EDITIONS · grid (3 × 4) or strips -->
+  <section class="section section--sand" id="all" aria-labelledby="t-all" data-archive data-page="12">
+    <div class="wrap">
+      <div class="section__head">
+        <div>
+          <div class="num"><b>02</b><span>All editions</span></div>
+          <h2 class="sec-title" id="t-all">כל העדכונים</h2>
+          <p>מהחדש לישן. כל עדכון כולל תמונות וסרטונים מהשטח, לוח זמנים ויעדי השלב הבא.</p>
+        </div>
+        <div class="controls">
+          <div class="seg" role="group" aria-label="תצוגת עדכונים">
+            <button type="button" data-view="grid" aria-pressed="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg> קוביות</button>
+            <button type="button" data-view="list" aria-pressed="false"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M4 5h16v4H4zM4 11h16v4H4zM4 17h16v3H4z"/></svg> שורות</button>
+          </div>
+        </div>
+      </div>
+
+      <ol class="ed-grid" data-view-target>
+        {% for ed in editions %}
+        <li class="ed rv" data-i="{{ loop.index0 }}">
+          <a href="{{ ed.href }}">
+            <span class="ed__media">
+              <picture><source srcset="{{ ed.thumb }}" type="image/webp"><img src="{{ ed.thumbJpg }}" alt="{{ ed.alt }}" width="800" height="450" loading="lazy" decoding="async"></picture>
+              <span class="ed__no" aria-hidden="true">{{ '%02d' % ed.edition }}</span>
+            </span>
+            <span class="ed__body">
+              <small><bdi dir="ltr">Nº {{ '%02d' % ed.edition }} · {{ ed.monthEn }}</bdi></small>
+              <b>{{ ed.title }}</b>
+              <span class="ed__sub">{{ ed.subtitle }}</span>
+              <span class="ed__foot"><time datetime="{{ ed.date }}">נכון ל־{{ ed.asof }}</time><i>לעדכון ←</i></span>
+            </span>
+          </a>
+        </li>
+        {% endfor %}
+        <li class="ed ed--next rv" aria-label="העדכון הבא">
+          <div>
+            <span class="ed__body">
+              <small><bdi dir="ltr">Nº {{ '%02d' % (editions[0].edition + 1) }}</bdi></small>
+              <b>העדכון הבא</b>
+              <span class="ed__sub">יעלה כאן ויישלח במייל לרוכשים ולמשקיעים.</span>
+            </span>
+          </div>
+        </li>
+      </ol>
+      <div class="more"><button type="button" class="btn btn--dark" data-more hidden><span>עדכונים נוספים</span></button></div>
+    </div>
+  </section>
+
+  <!-- 03 MEDIA -->
+  {% if media %}
+  <section class="section" id="media" aria-labelledby="t-media">
+    <div class="wrap">
+      <div class="section__head"><div><div class="num"><b>03</b><span>{{ media.eyebrow }}</span></div><h2 class="sec-title" id="t-media">{{ media.title }}</h2><p>{{ media.intro }}</p></div></div>
+      <div class="press">
+        {% for it in media['items'] %}
+        <figure class="press__item rv">
+          <button type="button" class="yt" data-yt="{{ it.yt }}" aria-label="ניגון: {{ it.title }}">
+            <img src="{{ it.thumb }}" alt="" loading="lazy" decoding="async" width="640" height="360">
+            <i><svg viewBox="0 0 24 24" fill="#181817" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg></i>
+          </button>
+          <figcaption><small>{{ it.kicker }}</small><b>{{ it.title }}</b>{% if it.text %}<span>{{ it.text }}</span>{% endif %}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <!-- 04 GROUP -->
+  {% if why %}
+  <section class="section section--sand" id="group" aria-labelledby="t-why">
+    <div class="wrap">
+      <div class="section__head"><div><div class="num"><b>04</b><span>{{ why.eyebrow }}</span></div><h2 class="sec-title" id="t-why">{{ why.title }}</h2></div></div>
+      <ul class="why">{% for it in why['items'] %}<li class="rv"><b>{{ it.title }}</b><span>{{ it.text }}</span></li>{% endfor %}</ul>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="cta" aria-labelledby="t-cta">
+    <div class="cta__card">
+      <picture><source srcset="{{ shared }}brand/solomon-light.webp" type="image/webp"><img class="cta__logo" src="{{ shared }}brand/solomon-light.png" alt="Solomon Luxury Villas" width="320" height="118" loading="lazy"></picture>
+      <h2 id="t-cta">{{ cta.title }}</h2>
+      <p>{{ cta.text }}</p>
+      <div class="cta__btns">
+        {% for b in cta.buttons %}<a class="btn{% if b.style == 'ghost' %} btn--ghost{% endif %}" href="{{ b.href }}" rel="noopener" target="_blank">{{ b.label }}</a>{% endfor %}
+      </div>
+    </div>
+  </section>
+</main>
+
+{% with disclaimer=footer.disclaimer, privacy=footer.privacy, legal_line='King Solomon · Project Journal', archive_href=None %}{% include "_footer.html.j2" %}{% endwith %}
+
+<script src="{{ shared }}journal.js?v={{ version }}" defer></script>
+</body>
+</html>
