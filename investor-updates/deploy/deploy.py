@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "dist" / "site"
-ENDPOINT = os.environ.get("KS_DEPLOY_URL", "https://updates.sivaninvestgroup.com/ks-deploy.php")
+ENDPOINT = os.environ.get("KS_DEPLOY_URL", "https://www.updates.sivaninvestgroup.com/ks-deploy.php")
 KEY = os.environ.get("KS_DEPLOY_KEY", "")
 CHUNK = 1_400_000  # raw bytes per request (~1.9 MB base64)
 SKIP = {"htaccess-journal.conf"}  # merged into .htaccess separately
